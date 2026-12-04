@@ -249,7 +249,8 @@ Install `$code-brain-slicing`, `$code-brain-dispatch`, `$code-brain-planning`, a
   collapsed block and end with an agent confirmation note. Before
   staging comments, the skill checks feedback from all reviewers and excludes concerns
   already raised, with links to the existing feedback. The final response opens
-  with an overview and directs
+  with a plain-English overview of the upshot, before-and-after codepath,
+  blockers, and human decisions, and directs
   manual review to backend API contracts, database queries and schemas,
   frontend package contracts, and new network requests, with source snippets
   and concrete checks. GitHub reviews use `gh` to comment on relevant lines or
