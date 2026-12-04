@@ -41,9 +41,9 @@ Follow [Deliver PR comments](github-pr-review.md#deliver-pr-comments) for GitHub
 
 ## 6. Respond
 
-Open with what the change accomplishes and how. Then give a manual review guide for each changed priority area with a source link, a short real excerpt, its consequence, and a concrete check. End with the separate Standards and Spec reports, their counts, and the review link and status when available.
+Open with the overview below. Then give a manual review guide for each changed priority area with a source link, a short real excerpt, its consequence, and a concrete check. End with the separate Standards and Spec reports, their counts, and the review link and status when available.
 
-**Complete when:** the user has the overview, manual review guide, both reports, and delivery status.
+**Complete when:** the user has the overview (matching the overview format), manual review guide, both reports, and delivery status.
 
 ## Finding format
 
@@ -70,3 +70,12 @@ Order these by how hard the change is to reverse:
 
 - **Backend:** API contracts, database queries, and schema changes.
 - **Frontend:** package export contracts and new network requests.
+
+## Overview format
+
+Write the overview in plain English for a reader who does not know this codebase's internal names. Name components by their role (for example, "the feature-flag service" or "a 5-minute per-user cache") and explain emergent behavior; leave internal symbols, file paths, and diffs for the manual review guide and axis reports below.
+
+- **The upshot:** one or two sentences stating the emergent behavior the change aims for and whether it is ready to merge.
+- **How it works (before and after):** a high-level walkthrough of the codepath before the change and after it, focusing on what requests, data, or users actually experience.
+- **Why it is blocked** *(only when blocking findings exist)*: plain-English bullets grouping the real impact (broken builds, failing tests, leaks, regressions).
+- **Decisions for a human** *(only when tradeoffs or judgment calls remain)*: each non-obvious behavioral tradeoff and what the reviewer needs to decide.
