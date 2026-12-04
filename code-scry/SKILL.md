@@ -29,7 +29,7 @@ Launch both subagents at once with the pinned diff, the Follow precedent rule, a
 
 ## 4. Aggregate
 
-Polish each finding with `$spellbinding-sentences` and complete any missing proposed diff, keeping the two axes as separate, unranked reports. Also check the diff for the manual review priorities below, recording each as changed, unchanged, or unverified.
+Trim each finding to the finding format below, complete any missing proposed diff, and keep the two axes as separate, unranked reports. Check the diff for the manual review priorities below, recording each as changed, unchanged, or unverified.
 
 **Complete when:** every actionable finding meets the finding format and every priority category has a status.
 
@@ -48,8 +48,21 @@ Open with what the change accomplishes and how. Then give a manual review guide 
 ## Finding format
 
 - Open with a [Conventional Comment](https://conventionalcomments.org/) line, `<label> (blocking|non-blocking): <concrete subject>`, where blocking requires a demonstrated defect, unmet requirement, or precedent breach.
-- Explain in plain language what happens, when, why it matters, and what should happen instead, citing the standard, precedent (pre-change path and symbol), or spec line.
+- Below the opening line and above the diff, include zero to three short plain-English lines, omitting any that add nothing. Use everyday wording and let the suggested diff carry code details (line numbers, values, symbols, and snippets):
+  - `Why:` brief supporting evidence for the standard, pre-change precedent path, or spec requirement.
+  - `Repro:` for a code defect, a brief plain-English description of how the bug occurs.
+  - `Fix:` one short plain-English line summarizing the suggested diff.
 - Give the actionable fix as a complete unified diff with `--- a/` and `+++ b/` headers inside `<details><summary>Suggested diff</summary>`.
+
+Example:
+
+```markdown
+issue (non-blocking): Add JSDoc to newly exported normalizeOneTimeData and public AgentNavigationService methods
+
+Why: Extension conventions require JSDoc on exported functions and public methods (apps/extension/AGENTS.md, apps/extension/docs/coding-best-practices.md §3).
+
+Fix: Add short JSDoc comments to all three.
+```
 
 ## Manual review priorities
 

@@ -28,6 +28,6 @@ Set the root body to one short sentence per axis, replacing any earlier agent su
 No findings.
 ```
 
-Each comment body is the finding (opening line, discussion, collapsed diff) followed by: *This feedback was provided by an agent; please confirm the reasoning and suggested change.*
+Each comment body follows the [finding format](SKILL.md#finding-format), followed by: *This feedback was provided by an agent; please confirm the reasoning and suggested change.*
 
 **Complete when:** every finding is accounted for in verified review content, linked existing feedback, chat, or an explicit failure.

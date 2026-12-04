@@ -123,7 +123,7 @@ Install the full repository to satisfy dependencies between Leonard Lessons skil
 | `$clarity` | `$spellbinding-sentences` |
 | `$technical-design-proposal`                                                                                                                          | `$spellbinding-sentences`                                                                                                               |
 | `$gh-pr-review-plan` | Git, `gh`, `$code-brain`, and `$code-brain-writeback` |
-| `$code-scry` | `$spellbinding-sentences`, Git and parallel subagents; `gh` for GitHub PRs; repository issue-tracker tooling when fetching an issue |
+| `$code-scry` | Git and parallel subagents; `gh` for GitHub PRs; repository issue-tracker tooling when fetching an issue |
 | `$gh-pr-job-triage`                                                                                                                                   | `gh`, `awk`, and `rg`; optional read-only subagents for parallel jobs |
 
 Install `$code-brain-slicing`, `$code-brain-dispatch`, `$code-brain-planning`, and their dependencies for the session that receives Wayfinder's handoff. Install the skills that `$mystical-tutor` should route to.
@@ -243,11 +243,9 @@ Install `$code-brain-slicing`, `$code-brain-dispatch`, `$code-brain-planning`, a
   commit, branch, tag, or merge-base with independent Standards and Spec
   reviewer subagents. Standards enforces applicable pre-change implementation
   and test precedent, checks deviation authorization, and makes smell recommendations
-  defer to established patterns. Uses `spellbinding-sentences` to explain the
-  current behavior,
-  its consequence, and the intended behavior for each finding, with a proposed
-  diff and file names. Findings use [Conventional Comments](https://conventionalcomments.org/)
-  labels with explicit blocking status. PR comments put suggested diffs in a
+  defer to established patterns. Findings use [Conventional Comments](https://conventionalcomments.org/)
+  labels with explicit blocking status, zero to three short `Why:`/`Repro:`/`Fix:`
+  lines in plain English, and a proposed diff. PR comments put suggested diffs in a
   collapsed block and end with an agent confirmation note. Before
   staging comments, the skill checks feedback from all reviewers and excludes concerns
   already raised, with links to the existing feedback. The final response opens
@@ -264,7 +262,6 @@ Install `$code-brain-slicing`, `$code-brain-dispatch`, `$code-brain-planning`, a
   with its [MIT license notice](./code-scry/LICENSE).
 
   ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill spellbinding-sentences --global
   bunx skills add LordPrkr/leonard-lessons --skill code-scry --global
   ```
 
