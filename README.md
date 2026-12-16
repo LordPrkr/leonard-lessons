@@ -113,40 +113,6 @@ Council requires a harness that can delegate to models from three different prov
 bunx skills add humanlayer/skills --skill show-me --global --yes
 ```
 
-### [modem-dev/hunk](https://github.com/modem-dev/hunk)
-
-- `hunk-review` - walk through a changeset or review code using Hunk.
-
-```bash
-bunx skills@latest add modem-dev/hunk/skills/hunk-review
-```
-
-### [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
-
-- `vercel-react-best-practices` - optimize React and Next.js performance.
-
-```bash
-bunx skills@latest add vercel-labs/agent-skills/skills/react-best-practices
-```
-
-- `vercel-composition-patterns` - design scalable React component APIs.
-
-```bash
-bunx skills@latest add vercel-labs/agent-skills/skills/composition-patterns
-```
-
-- `web-design-guidelines` - review UI accessibility, design, and UX.
-
-```bash
-bunx skills@latest add vercel-labs/agent-skills/skills/web-design-guidelines
-```
-
-### [cmux](https://cmux.com/docs/skills)
-
-```bash
-bunx skills add manaflow-ai/cmux -g -y
-```
-
 ### [conventional-changelog/skills](https://github.com/conventional-changelog/skills)
 
 - `conventional-commit-message` - generate high-quality Conventional Commit messages.
