@@ -9,7 +9,7 @@ When a blocker needs the user, report the failed command, the repair you attempt
 
 ## 1. Commit
 
-Confirm the work is on a feature branch in its own worktree (invoking `$feature-branch` if not), then commit only the intended changes with `$conventional-commit-message`, hooks enabled and no amending.
+Confirm the work is on a feature branch in its own worktree (invoking `$setup-feature-branch` if not), then commit only the intended changes with `$conventional-commit-message`, hooks enabled and no amending.
 
 **Complete when:** the work is committed and the worktree is clean.
 
@@ -21,6 +21,6 @@ Rebase onto the freshly fetched PR base (or default branch), using `$resolving-m
 
 ## 3. Open the pull request
 
-Find or create the branch's PR with a Conventional Commit title scoped to the main package, and write its body with `$spellbinding-sentences` following repository guidance or recent PRs. Apply every label the repository requires.
+Find or create the branch's PR with a Conventional Commit title scoped to the main package, and write its body with `$write-technical-docs` following repository guidance or recent PRs. Apply every label the repository requires.
 
 **Complete when:** exactly one open PR has a finished title, body, and labels, and you have returned its URL with the verification performed.
