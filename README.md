@@ -2,82 +2,26 @@
 
 Public agent skills from Leonard the Orange 🐦‍🔥
 
-These skills provide a local-first workflow. Code Brain stores durable project memory separately from source repositories. Set `CODE_BRAIN_ROOT` to a non-empty vault path or use the default `~/Documents/Code Brain`.
+## Start with [mattpocock/skills](https://github.com/mattpocock/skills)
+
+Start by installing Matt Pocock’s skill suite globally — it provides the core engineering and productivity foundation (`grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `tdd`, `code-review`, `handoff`, `writing-for-agents`, `retro`, and more) that the skills here complement:
+
+```bash
+bunx skills@latest add mattpocock/skills --global
+```
+
+Run `/setup-matt-pocock-skills` once in each repository to configure its issue tracker, triage labels, and domain docs, or invoke `/ask-matt` whenever you aren’t sure which skill fits.
 
 ## Main flow
 
 ```text
-Idea → clarify
-       ├─ ordinary implementation → effective-engineer → reviewable PR
-       ├─ approval-first work → code-brain-planning
-       └─ broad work with unresolved decisions → code-brain-wayfinder → handoff
-New session → follow the single route selected in the handoff
-Approved plan → feature-branch → effective-engineer
+Idea → clarify → feature-branch → effective-engineer
 Verified work → finalize-implementation → GitHub PR
 Delivery → code-scry <fixed-point>
+PR feedback → address-pr-feedback
 ```
 
-Each approved plan runs in a fresh implementation subagent with only its plan, never the preceding conversation. If the route is unclear, invoke `mystical-tutor`.
-
-## Code Brain workflow
-
-Code Brain keeps durable project memory outside source repositories. Source code remains the implementation and evidence surface; the vault holds strategic intent, plans, domain language, reusable findings, and execution receipts.
-
-Use Code Brain for work that needs a durable plan and approval gate. `code-brain-planning` creates one plan per implementation subagent; `effective-engineer` handles ordinary work without durable artifacts. Planning does not require a tracker issue.
-
-For a settled effort that needs a scoped tracker project or multiple delivery stories, `code-brain-slicing` drafts a project brief and user stories or technical outcomes with acceptance criteria, tasks, dependencies, and decision references. It confirms the project and backlog together before reusing or creating the tracker project and publishing its story issues. A compact index records the project URL or ID and story links beside the wayfinding map as `slices.md`, or in `notes/<topic>-slices.md` without a map. Wayfinder selects the next session's entry skill before writing the handoff: slicing for remaining project or backlog setup, or planning for an already agreed, bounded slice. The handoff contains only the selected route's instructions; the receiving session follows that route.
-
-After publication, slicing asks whether you are ready to dispatch the available slices. On confirmation, it invokes `code-brain-dispatch` with the slice index and tracker project to launch a fresh T3 Code thread for each ready ticket. The coordinator prepares temporary handoffs, assigns isolated T3 worktrees, and rechecks the graph as work finishes so newly unblocked tickets receive their own threads. Each ticket enters `code-brain-planning` and retains its explicit plan approval gate. Dependencies unlock under the tracker's completion rules and required integration evidence. Dispatch resumes through supported T3 notifications or an explicit invocation when a needed transition has no notification; it does not install background schedules.
-
-### Project spine
-
-Each initialized project has three entry points:
-
-```text
-$CODE_BRAIN_ROOT/<repo>/
-├── VISION.md                 # human-owned strategy and agent authority
-├── AGENTS.md                 # agent-maintained router to active memory
-├── ISSUE_TRACKER.md          # project-specific tracker and confirmed workflow
-├── docs/                     # distilled tutorials, how-to, reference, and explanation
-├── plans/<NNN_TOPIC>/        # plan, notes, explanation, and receipt
-├── wayfinding/<NNN_TOPIC>/   # decision maps and tickets
-├── todo/                     # durable context for unplanned work
-├── domain/                   # glossary, context maps, and ADRs
-├── notes/                    # reusable project knowledge
-├── resources/                # references and checklists
-└── review/                   # review feedback and reusable lessons
-```
-
-`docs/` uses [Diátaxis](https://diataxis.fr/) as a compass for tutorials, how-to guides, reference, and explanation; projects create only the categories they need.
-
-Run `code-brain` from the target source repository or one of its worktrees. It resolves `<repo>` from Git so every worktree shares one project folder. A bare invocation audits an existing project and offers a concrete reconciliation without changing the vault first. The first durable workflow bootstraps the spine when `VISION.md` is missing: it reads existing repository and vault context, interviews the user one question at a time, and writes `VISION.md` only after explicit confirmation. Projects are reconciled individually, never bulk-migrated.
-
-`VISION.md` defines purpose, principles, non-goals, and what agents may do without asking. `AGENTS.md` links issue-tracker configuration, active plans, and canonical notes; it does not hold task state. `ISSUE_TRACKER.md` records where this project tracks work and how agents should use that tracker. Task status stays in the configured tracker.
-
-When the user supplies or changes tracker information, `code-brain` inspects representative issues, scoped projects, and workflow precedent in that tracker, presents a concrete workflow for confirmation, then saves the confirmed configuration to `$CODE_BRAIN_ROOT/<repo>/ISSUE_TRACKER.md`. Configuration records allowed scope, defaults, and how bounded efforts use projects, epics, or parent issues, including creation and membership operations. Each effort's project reference lives in its slice index; the repository keeps its shared Code Brain folder and tracker defaults. Setup also handles missing or incomplete configuration, without defining triage labels or setting up domain documentation. This follows the explore, confirm, then write approach of [Matt Pocock's setup skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md).
-
-### Durable planning lifecycle
-
-All `code-brain-planning` plans live under `plans/<NNN_TOPIC>/plan.md` and use `date` and `status` frontmatter with the shared `draft`, `approved`, `implemented`, `abandoned`, and `superseded` lifecycle.
-
-Plans use concise problem and goal summaries, a brief precedent summary referencing repository paths and definitions, and a Scope listing the affected packages or package subdirectories. Invoke `code-brain-explain` on a plan to record a `show-me` illustration of its problem and proposed solution as `explanation.md` beside it. Precedent omits source revisions.
-
-Planning uses the latest base established in the conversation, or a clean `main` checkout updated with `git pull --ff-only origin main` when no base is known. The orchestrator gathers precedent and drafts the plan with `spellbinding-sentences`. Approval is a separate step for resolving questions and departures from precedent with the user in chat and obtaining explicit approval. Split larger work into separate plans that each fit one subagent.
-
-A worker subagent implements the approved plan through `effective-engineer`, which owns workspace provisioning, verification, and finalization. A separate reviewer subagent then invokes `code-scry` with the approved plan as its spec.
-
-After finalization, create `receipt.md` with exactly three sections: Delivery links the finalized PR, Review summarizes findings and their resolution, and Follow-up lists remaining actions. Link the receipt from the plan's Outcome, set the plan to `implemented`, and remove its Active plans link. Blocked or partial work remains `approved`.
-
-### Supporting workflows
-
-- `code-brain-explain` uses `show-me` to illustrate a plan's problem and proposed solution in `explanation.md` beside it.
-- `code-brain-wayfinder` resolves uncertain, multi-session work as decision tickets linked to tracker issues, then invokes `handoff` for a new session to slice the effort or plan an already bounded slice.
-- `code-brain-slicing` defines an approved scoped tracker project and its delivery stories, with a Code Brain index, then asks whether to dispatch ready slices to T3 Code threads for implementation planning.
-- `code-brain-dispatch` hands each ready story to a fresh T3 Code thread and coordinates newly unblocked stories without duplicating existing assignments.
-- `code-brain-writeback` writes material findings through to activity artifacts as they emerge.
-- `gh-pr-review-plan` persists human and automated review feedback alongside evidence-backed lessons under `review/`.
-- `code-scry` explains what a PR or committed change accomplishes, directs manual review to contracts, database changes, and new frontend requests with source snippets, reports Standards and Spec findings with proposed diffs, and delivers inline PR comments through `gh`.
-- `code-brain-distill` promotes reusable findings from activity artifacts into canonical, discoverable documentation under `docs/`.
+If the route is unclear, invoke `mystical-tutor`.
 
 ## Install
 
@@ -111,51 +55,21 @@ Install the full repository to satisfy dependencies between Leonard Lessons skil
 
 | Skill or workflow                                                                                                                                     | Required skills and tools                                                                                                                   |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `$code-brain`                                                                                                                                         | Read and write access to the Code Brain vault; access to the selected issue tracker when configuring its workflow                                                        |
-| `$code-brain-distill`, `$code-brain-writeback` | `$code-brain`                                                                                                                               |
-| `$code-brain-explain` | `$code-brain` and external `$show-me` |
-| `$code-brain-wayfinder` | `$code-brain`, external `$handoff`, and the project's configured issue-tracker tooling; `$code-brain-slicing` and confirmed `$code-brain-dispatch` when needed, or `$code-brain-planning` in the next session |
-| `$code-brain-slicing` | `$code-brain` and the project's configured issue-tracker tooling; `$code-brain-dispatch` and its dependencies for confirmed dispatch, `$code-brain-planning` for a bounded slice without project setup |
-| `$code-brain-dispatch` | `$code-brain`, `$code-brain-planning` and its dependencies, T3 Code thread tools, and the project's configured issue-tracker tooling; `$code-brain-slicing` when publication is incomplete |
 | `$effective-engineer`                                                                                                                                 | `$feature-branch` and `$finalize-implementation`                                                                                            |
 | `$finalize-implementation`                                                                                                                            | `$feature-branch`, `$conventional-commit-message`, `$spellbinding-sentences`, `gh`, and external `$resolving-merge-conflicts` when a rebase conflicts                                                   |
-| `$code-brain-planning`                                                                                                                                | `$effective-engineer`, `$code-scry`, `$feature-branch`, `$finalize-implementation`, `$code-brain`, `$spellbinding-sentences`, Git and reviewer subagents; `gh` for PR review |
 | `$clarity` | `$spellbinding-sentences` |
 | `$technical-design-proposal`                                                                                                                          | `$spellbinding-sentences`                                                                                                               |
-| `$gh-pr-review-plan` | Git, `gh`, `$code-brain`, and `$code-brain-writeback` |
+| `$address-pr-feedback` | Git, `gh`, and optional `tdd` for behavioral fixes |
 | `$code-scry` | Git and parallel subagents; `gh` for GitHub PRs; repository issue-tracker tooling when fetching an issue |
 | `$gh-pr-job-triage`                                                                                                                                   | `gh`, `awk`, and `rg`; optional read-only subagents for parallel jobs |
 
-Install `$code-brain-slicing`, `$code-brain-dispatch`, `$code-brain-planning`, and their dependencies for the session that receives Wayfinder's handoff. Install the skills that `$mystical-tutor` should route to.
+Install the skills that `$mystical-tutor` should route to.
 
 - `mystical-tutor` — recommend the next Leonard Lessons skill and show where
   it leads without starting the work.
 
   ```bash
   bunx skills add LordPrkr/leonard-lessons --skill mystical-tutor --global
-  ```
-
-- `code-brain` — canonical project spine, Git-native repository resolution,
-  confirmed issue-tracker configuration, and durable evidence conventions.
-
-  ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain --global
-  ```
-
-- `code-brain-writeback` — write material findings through to a Code Brain
-  activity artifact before continuing exploration or assessment.
-
-  ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain --global
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain-writeback --global
-  ```
-
-- `code-brain-distill` — classify reusable plan and review findings with
-  the Diátaxis compass and promote them into canonical Code Brain documentation.
-
-  ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain --global
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain-distill --global
   ```
 
 - `effective-engineer` — lightweight implementation guidance that invokes
@@ -171,35 +85,6 @@ Install `$code-brain-slicing`, `$code-brain-dispatch`, `$code-brain-planning`, a
 
   ```bash
   bunx skills add LordPrkr/leonard-lessons --skill feature-branch --global
-  ```
-
-- `code-brain-wayfinder` — chart uncertain, multi-session work as decision
-  tickets in the project's configured tracker, then invoke `handoff` to prepare
-  a new session for slicing and its dispatch prompt, or planning a bounded slice.
-
-  ```bash
-  bunx skills@latest add mattpocock/skills/skills/productivity/handoff --global
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain --global
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain-wayfinder --global
-  ```
-
-- `code-brain-slicing` — define and confirm a scoped tracker project and its
-  delivery stories, acceptance criteria, tasks, and dependencies; publish the
-  project and backlog, then ask whether to dispatch ready slices for planning.
-
-  ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain --global
-  # Install dispatch and planning dependencies too; see the table above for external tools.
-  bunx skills add LordPrkr/leonard-lessons --global --all
-  ```
-
-- `code-brain-dispatch` — hand ready delivery tickets to isolated T3 Code
-  threads, then dispatch newly unblocked tickets as prerequisites finish.
-  Ticket threads retain planning approval and delivery review requirements.
-
-  ```bash
-  # Install the collection for planning and delivery dependencies; see the table above for external tools.
-  bunx skills add LordPrkr/leonard-lessons --global --all
   ```
 
 - `agents-md` — create or refactor AGENTS.md files with progressive
@@ -222,14 +107,12 @@ Install `$code-brain-slicing`, `$code-brain-dispatch`, `$code-brain-planning`, a
   bunx skills@latest add mattpocock/skills/skills/engineering/resolving-merge-conflicts --global
   ```
 
-- `gh-pr-review-plan` — collect and group review feedback from humans and bots,
-  reuse assessments with matching evidence on reruns, and save a response plan
-  in Code Brain.
+- `address-pr-feedback` — collect and group unresolved PR feedback from humans
+  and bots, assess each item against source into `.scratch/pr-<number>-feedback.md`,
+  wait for approval, then implement accepted fixes and optionally post replies.
 
   ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain --global
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain-writeback --global
-  bunx skills add LordPrkr/leonard-lessons --skill gh-pr-review-plan --global
+  bunx skills add LordPrkr/leonard-lessons --skill address-pr-feedback --global
   ```
 
 - `gh-pr-job-triage` — classify failed pull-request jobs from annotations
@@ -273,32 +156,6 @@ Install `$code-brain-slicing`, `$code-brain-dispatch`, `$code-brain-planning`, a
   point. Reinstall the replacement and remove any old
   locally installed `parallel-pr-review` skill.
 
-- `code-brain-planning` — approval-first Code Brain planning grounded in
-  applicable precedent. Each plan states the problem, goal, precedent, and
-  affected package scope. Separate subagents implement the approved plan and
-  review the delivered changes; closure creates a three-section receipt.
-
-  ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain --global
-  bunx skills add LordPrkr/leonard-lessons --skill spellbinding-sentences --global
-  bunx skills add LordPrkr/leonard-lessons --skill feature-branch --global
-  bunx skills add LordPrkr/leonard-lessons --skill effective-engineer --global
-  bunx skills add LordPrkr/leonard-lessons --skill finalize-implementation --global
-  bunx skills add LordPrkr/leonard-lessons --skill code-scry --global
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain-planning --global
-  ```
-
-- `code-brain-explain` — use `show-me` to illustrate a Code Brain plan's
-  problem and proposed solution in `explanation.md` beside `plan.md`.
-
-  ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain --global
-  bunx skills add humanlayer/skills --skill show-me --global
-  bunx skills add LordPrkr/leonard-lessons --skill code-brain-explain --global
-  ```
-
-  Remove any previously installed `code-brain-diagramming` skill.
-
 - `clarity` — explain problems, solutions, and implementations with named
   references, defined jargon, code excerpts, and concrete proposed diffs.
 
@@ -339,7 +196,7 @@ providers. T3 Code supports this through `delegate_task`.
 
 ### [humanlayer/skills](https://github.com/humanlayer/skills)
 
-- `show-me` - explain the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. Required by `code-brain-explain`.
+- `show-me` - explain the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts.
 
 ```bash
 bunx skills add humanlayer/skills --skill show-me --global --yes
@@ -351,38 +208,6 @@ bunx skills add humanlayer/skills --skill show-me --global --yes
 
 ```bash
 bunx skills@latest add modem-dev/hunk/skills/hunk-review
-```
-
-### [mattpocock/skills](https://github.com/mattpocock/skills)
-
-- [`handoff`](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md) - create a temporary handoff document for a fresh session, referencing existing artifacts and naming suggested skills. Required by `code-brain-wayfinder`.
-
-```bash
-bunx skills@latest add mattpocock/skills/skills/productivity/handoff --global
-```
-
-- `resolving-merge-conflicts` - use when you need to resolve an in-progress git merge/rebase conflict.
-
-```bash
-bunx skills@latest add mattpocock/skills/skills/engineering/resolving-merge-conflicts
-```
-
-- `grilling` - interview the user relentlessly about a plan or design. Use when the user wants to stress-test a plan before building, or uses any 'grill' trigger phrases.
-
-```bash
-bunx skills@latest add mattpocock/skills/skills/productivity/grilling
-```
-
-- `grill-with-docs` - a relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
-
-```bash
-bunx skills@latest add mattpocock/skills/skills/engineering/grill-with-docs
-```
-
-- [`writing-for-agents`](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) - reference for writing documents that agents consume, including skills and `AGENTS.md` files.
-
-```bash
-bunx skills@latest add mattpocock/skills/skills/productivity/writing-for-agents
 ```
 
 ### [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
