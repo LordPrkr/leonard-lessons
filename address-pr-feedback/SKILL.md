@@ -1,10 +1,10 @@
 ---
-name: gh-pr-review-plan
+name: address-pr-feedback
 description: Compile GitHub PR review feedback into an evidence-backed response plan, then address approved items.
 disable-model-invocation: true
 ---
 
-# GH PR Review Plan
+# Address PR Feedback
 
 Compile review feedback on a GitHub pull request into an evidence-backed response plan, get the user's call on every item, then implement approved changes and replies.
 

@@ -10,7 +10,7 @@ Recommend the next skill and stop, asking one question only when the answer chan
 
 - **Ordinary implementation** → `$effective-engineer`
 - **Review a PR or branch since a fixed point** → `$code-scry`
-- **Plan and address PR review feedback** → `$gh-pr-review-plan`
+- **Plan and address PR review feedback** → `$address-pr-feedback`
 - **Triage failed PR jobs** → `$gh-pr-job-triage`
 - **Create or refactor AGENTS.md** → `$agents-md`
 - **Explanatory technical writing** → `$spellbinding-sentences`

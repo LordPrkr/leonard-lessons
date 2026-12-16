@@ -18,7 +18,7 @@ Run `/setup-matt-pocock-skills` once in each repository to configure its issue t
 Idea → clarify → feature-branch → effective-engineer
 Verified work → finalize-implementation → GitHub PR
 Delivery → code-scry <fixed-point>
-PR feedback → gh-pr-review-plan
+PR feedback → address-pr-feedback
 ```
 
 If the route is unclear, invoke `mystical-tutor`.
@@ -59,7 +59,7 @@ Install the full repository to satisfy dependencies between Leonard Lessons skil
 | `$finalize-implementation`                                                                                                                            | `$feature-branch`, `$conventional-commit-message`, `$spellbinding-sentences`, `gh`, and external `$resolving-merge-conflicts` when a rebase conflicts                                                   |
 | `$clarity` | `$spellbinding-sentences` |
 | `$technical-design-proposal`                                                                                                                          | `$spellbinding-sentences`                                                                                                               |
-| `$gh-pr-review-plan` | Git, `gh`, and optional `tdd` for behavioral fixes |
+| `$address-pr-feedback` | Git, `gh`, and optional `tdd` for behavioral fixes |
 | `$code-scry` | Git and parallel subagents; `gh` for GitHub PRs; repository issue-tracker tooling when fetching an issue |
 | `$gh-pr-job-triage`                                                                                                                                   | `gh`, `awk`, and `rg`; optional read-only subagents for parallel jobs |
 
@@ -107,12 +107,12 @@ Install the skills that `$mystical-tutor` should route to.
   bunx skills@latest add mattpocock/skills/skills/engineering/resolving-merge-conflicts --global
   ```
 
-- `gh-pr-review-plan` — collect and group unresolved PR feedback from humans
+- `address-pr-feedback` — collect and group unresolved PR feedback from humans
   and bots, assess each item against source into `.scratch/pr-<number>-feedback.md`,
   wait for approval, then implement accepted fixes and optionally post replies.
 
   ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill gh-pr-review-plan --global
+  bunx skills add LordPrkr/leonard-lessons --skill address-pr-feedback --global
   ```
 
 - `gh-pr-job-triage` — classify failed pull-request jobs from annotations
