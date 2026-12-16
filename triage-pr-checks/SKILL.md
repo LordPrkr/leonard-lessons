@@ -1,9 +1,9 @@
 ---
-name: gh-pr-job-triage
+name: triage-pr-checks
 description: Triage failing GitHub pull-request checks with token-lean gh commands. Use when PR checks fail or the user wants CI failures classified as flaky, unrelated, or related to the changes.
 ---
 
-# GitHub PR Job Triage
+# Triage PR Checks
 
 Read the smallest slice of each log that names the cause, never a whole log.
 
@@ -56,6 +56,6 @@ Earlier attempts on the same SHA show flakiness; base-branch failures show a pre
 
 ## 4. Classify
 
-Label each job **Flaky** (shown to pass on the same inputs), **Unrelated** (external or pre-existing cause), **Related** (credible causal link to the diff), or **Inconclusive** (name the next action). For related failures, recommend focused checks and `$code-scry <base-branch>` after the fix.
+Label each job **Flaky** (shown to pass on the same inputs), **Unrelated** (external or pre-existing cause), **Related** (credible causal link to the diff), or **Inconclusive** (name the next action). For related failures, recommend focused checks and `code-review` against `<base-branch>` after the fix.
 
 **Complete when:** every job has a classification with its decisive excerpt and next action.

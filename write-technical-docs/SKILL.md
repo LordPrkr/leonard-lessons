@@ -1,9 +1,9 @@
 ---
-name: spellbinding-sentences
+name: write-technical-docs
 description: "Draft or revise explanatory technical writing, including design docs, PR descriptions, code review comments, ADRs, incident writeups, architecture notes, and engineering proposals."
 ---
 
-# Spellbinding Sentences
+# Write Technical Docs
 
 Explain what happens, why, and what the reader should do next, for strong engineers who may not know this codebase unless the user names another audience.
 

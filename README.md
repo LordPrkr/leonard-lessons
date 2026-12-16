@@ -1,6 +1,6 @@
 # Leonard Lessons 🪄
 
-Public agent skills from Leonard the Orange 🐦‍🔥
+Public agent skills from Leonard the Orange 🐦‍🔥 — focused delivery, PR, and technical-writing complements to Matt Pocock’s skill suite.
 
 ## Start with [mattpocock/skills](https://github.com/mattpocock/skills)
 
@@ -15,13 +15,12 @@ Run `/setup-matt-pocock-skills` once in each repository to configure its issue t
 ## Main flow
 
 ```text
-Idea → clarify → feature-branch → effective-engineer
-Verified work → finalize-implementation → GitHub PR
-Delivery → code-scry <fixed-point>
-PR feedback → address-pr-feedback
+Worktree setup  → setup-feature-branch
+Build & review  → mattpocock/skills (implement → tdd → code-review)
+Ship PR         → finalize-implementation → GitHub PR
+PR feedback     → address-pr-feedback
+Failing checks  → triage-pr-checks
 ```
-
-If the route is unclear, invoke `mystical-tutor`.
 
 ## Install
 
@@ -40,147 +39,60 @@ bunx skills add LordPrkr/leonard-lessons
 Install one skill globally:
 
 ```bash
-bunx skills add LordPrkr/leonard-lessons --skill agents-md --global
+bunx skills add LordPrkr/leonard-lessons --skill address-pr-feedback --global
 ```
 
 Install for a specific agent:
 
 ```bash
-bunx skills add LordPrkr/leonard-lessons --skill agents-md --agent claude-code --global
+bunx skills add LordPrkr/leonard-lessons --skill address-pr-feedback --agent claude-code --global
 ```
 
 ## Skills
 
 Install the full repository to satisfy dependencies between Leonard Lessons skills. External skills and tools remain separate requirements. For selective installation, use this table; the per-skill commands below are copyable installation bundles.
 
-| Skill or workflow                                                                                                                                     | Required skills and tools                                                                                                                   |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `$effective-engineer`                                                                                                                                 | `$feature-branch` and `$finalize-implementation`                                                                                            |
-| `$finalize-implementation`                                                                                                                            | `$feature-branch`, `$conventional-commit-message`, `$spellbinding-sentences`, `gh`, and external `$resolving-merge-conflicts` when a rebase conflicts                                                   |
-| `$clarity` | `$spellbinding-sentences` |
-| `$technical-design-proposal`                                                                                                                          | `$spellbinding-sentences`                                                                                                               |
+| Skill | Required skills and tools |
+| --- | --- |
+| `$setup-feature-branch` | Git worktrees and repo package manager |
+| `$finalize-implementation` | `$setup-feature-branch`, `$conventional-commit-message`, `$write-technical-docs`, and `gh` |
 | `$address-pr-feedback` | Git, `gh`, and optional `tdd` for behavioral fixes |
-| `$code-scry` | Git and parallel subagents; `gh` for GitHub PRs; repository issue-tracker tooling when fetching an issue |
-| `$gh-pr-job-triage`                                                                                                                                   | `gh`, `awk`, and `rg`; optional read-only subagents for parallel jobs |
+| `$triage-pr-checks` | `gh`, `awk`, and `rg`; optional read-only subagents for parallel jobs |
+| `$write-technical-docs` | None |
 
-Install the skills that `$mystical-tutor` should route to.
-
-- `mystical-tutor` — recommend the next Leonard Lessons skill and show where
-  it leads without starting the work.
+- `setup-feature-branch` — select or create an appropriately named feature branch and independently provisioned worktree before implementation or finalization.
 
   ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill mystical-tutor --global
+  bunx skills add LordPrkr/leonard-lessons --skill setup-feature-branch --global
   ```
 
-- `effective-engineer` — lightweight implementation guidance that invokes
-  `feature-branch` and `finalize-implementation`, with proportionate checks
-  and escalation for blocked repairs.
+- `finalize-implementation` — commit the delivery-ready branch, rebase onto its latest base, verify and push, then create its labeled pull request with a finished description.
 
   ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill effective-engineer --global
-  ```
-
-- `feature-branch` — select or create an appropriately named feature branch and
-  independently provisioned worktree before implementation or finalization.
-
-  ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill feature-branch --global
-  ```
-
-- `agents-md` — create or refactor AGENTS.md files with progressive
-  disclosure: tiny root, linked task-specific guidance, and deletion flags.
-
-  ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill agents-md --global
-  ```
-
-- `finalize-implementation` — commit the delivery-ready branch, rebase
-  onto its latest base, verify and push, then create its labeled pull request with
-  a finished description.
-
-  ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill feature-branch --global
+  bunx skills add LordPrkr/leonard-lessons --skill setup-feature-branch --global
   bunx skills@latest add conventional-changelog/conventional-changelog/skills/conventional-commit-message --global
-  bunx skills add LordPrkr/leonard-lessons --skill spellbinding-sentences --global
+  bunx skills add LordPrkr/leonard-lessons --skill write-technical-docs --global
   bunx skills add LordPrkr/leonard-lessons --skill finalize-implementation --global
-  # Required when rebasing encounters conflicts.
-  bunx skills@latest add mattpocock/skills/skills/engineering/resolving-merge-conflicts --global
   ```
 
-- `address-pr-feedback` — collect and group unresolved PR feedback from humans
-  and bots, assess each item against source into `.scratch/pr-<number>-feedback.md`,
-  wait for approval, then implement accepted fixes and optionally post replies.
+- `address-pr-feedback` — collect and group unresolved PR feedback from humans and bots, assess each item against source into `.scratch/pr-<number>-feedback.md`, wait for approval, then implement accepted fixes and optionally post replies.
 
   ```bash
   bunx skills add LordPrkr/leonard-lessons --skill address-pr-feedback --global
   ```
 
-- `gh-pr-job-triage` — classify failed pull-request jobs from annotations
-  and failing-step log excerpts pulled with token-lean `gh` commands.
+- `triage-pr-checks` — classify failed pull-request jobs from annotations and failing-step log excerpts pulled with token-lean `gh` commands.
 
   ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill gh-pr-job-triage --global
+  bunx skills add LordPrkr/leonard-lessons --skill triage-pr-checks --global
   ```
 
-- `code-scry` — review a GitHub PR or committed changes since a supplied
-  commit, branch, tag, or merge-base with independent Standards and Spec
-  reviewer subagents. Standards enforces applicable pre-change implementation
-  and test precedent, checks deviation authorization, and makes smell recommendations
-  defer to established patterns. Findings use [Conventional Comments](https://conventionalcomments.org/)
-  labels with explicit blocking status, zero to three short `Why:`/`Repro:`/`Fix:`
-  lines in plain English, and a proposed diff. PR comments put suggested diffs in a
-  collapsed block and end with an agent confirmation note. Before
-  staging comments, the skill checks feedback from all reviewers and excludes concerns
-  already raised, with links to the existing feedback. The final response opens
-  with a plain-English overview of the upshot, before-and-after codepath,
-  blockers, and human decisions, and directs
-  manual review to backend API contracts, database queries and schemas,
-  frontend package contracts, and new network requests, with source snippets
-  and concrete checks. GitHub reviews use `gh` to comment on relevant lines or
-  files. Code-scry immediately submits the review when the authenticated
-  account authored the PR and leaves it pending otherwise. The root review
-  comment gives only a short Standards and Spec outcome. Reruns replace the
-  previous agent summary on pending reviews. Skips Spec when
-  the user confirms no spec exists.
-  Adapted from [Matt Pocock’s original review skill](https://github.com/mattpocock/skills/blob/5c89081d4bbeb3d039a42093653f90bb698d780e/skills/engineering/code-review/SKILL.md),
-  with its [MIT license notice](./code-scry/LICENSE).
+- `write-technical-docs` — write explanatory technical docs for readers with strong engineering fundamentals. Verify facts, explain failures through a concrete scenario, and state trade-offs when the reader needs to choose. Keep uncertainty and the distinction between proposed and tested fixes clear.
 
   ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill code-scry --global
+  bunx skills add LordPrkr/leonard-lessons --skill write-technical-docs --global
   ```
 
-  Invoke `$code-scry main` to compare committed changes with the merge-base
-  of `main` and `HEAD`; staged and unstaged changes are outside that comparison.
-  Invoke `$code-scry <PR URL>` to review the PR's own diff and comment on
-  suggested changes in GitHub. Local reviews require a fixed
-  point. Reinstall the replacement and remove any old
-  locally installed `parallel-pr-review` skill.
-
-- `clarity` — explain problems, solutions, and implementations with named
-  references, defined jargon, code excerpts, and concrete proposed diffs.
-
-  ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill spellbinding-sentences --global
-  bunx skills add LordPrkr/leonard-lessons --skill clarity --global
-  ```
-
-- `spellbinding-sentences` — write explanatory technical docs for readers with
-  strong engineering fundamentals. Verify facts, explain failures through a
-  concrete scenario, and state trade-offs when the reader needs to choose.
-  Keep uncertainty and the distinction between proposed and tested fixes clear.
-
-  ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill spellbinding-sentences --global
-  ```
-
-- `technical-design-proposal` — turn a cross-boundary system change into a
-  reviewable proposal with explicit contracts, trust boundaries, rollout, and
-  controls.
-
-  ```bash
-  bunx skills add LordPrkr/leonard-lessons --skill spellbinding-sentences --global
-  bunx skills add LordPrkr/leonard-lessons --skill technical-design-proposal --global
-  ```
 ## Other Useful Skills
 
 ### [t3dotgg/tstack](https://github.com/t3dotgg/tstack)
@@ -191,8 +103,7 @@ Install the skills that `$mystical-tutor` should route to.
 bunx skills add t3dotgg/tstack --skill council --global --yes
 ```
 
-Council requires a harness that can delegate to models from three different
-providers. T3 Code supports this through `delegate_task`.
+Council requires a harness that can delegate to models from three different providers. T3 Code supports this through `delegate_task`.
 
 ### [humanlayer/skills](https://github.com/humanlayer/skills)
 
