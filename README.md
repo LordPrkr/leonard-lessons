@@ -2,6 +2,16 @@
 
 Public agent skills from Leonard the Orange 🐦‍🔥
 
+## Start with [mattpocock/skills](https://github.com/mattpocock/skills)
+
+Start by installing Matt Pocock’s skill suite globally — it provides the core engineering and productivity foundation (`grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `tdd`, `code-review`, `handoff`, `writing-for-agents`, `retro`, and more) that the skills here complement:
+
+```bash
+bunx skills@latest add mattpocock/skills --global
+```
+
+Run `/setup-matt-pocock-skills` once in each repository to configure its issue tracker, triage labels, and domain docs, or invoke `/ask-matt` whenever you aren’t sure which skill fits.
+
 ## Main flow
 
 ```text
@@ -198,38 +208,6 @@ bunx skills add humanlayer/skills --skill show-me --global --yes
 
 ```bash
 bunx skills@latest add modem-dev/hunk/skills/hunk-review
-```
-
-### [mattpocock/skills](https://github.com/mattpocock/skills)
-
-- [`handoff`](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md) - create a temporary handoff document for a fresh session, referencing existing artifacts and naming suggested skills.
-
-```bash
-bunx skills@latest add mattpocock/skills/skills/productivity/handoff --global
-```
-
-- `resolving-merge-conflicts` - use when you need to resolve an in-progress git merge/rebase conflict.
-
-```bash
-bunx skills@latest add mattpocock/skills/skills/engineering/resolving-merge-conflicts
-```
-
-- `grilling` - interview the user relentlessly about a plan or design. Use when the user wants to stress-test a plan before building, or uses any 'grill' trigger phrases.
-
-```bash
-bunx skills@latest add mattpocock/skills/skills/productivity/grilling
-```
-
-- `grill-with-docs` - a relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
-
-```bash
-bunx skills@latest add mattpocock/skills/skills/engineering/grill-with-docs
-```
-
-- [`writing-for-agents`](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) - reference for writing documents that agents consume, including skills and `AGENTS.md` files.
-
-```bash
-bunx skills@latest add mattpocock/skills/skills/productivity/writing-for-agents
 ```
 
 ### [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
