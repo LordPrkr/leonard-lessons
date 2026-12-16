@@ -113,20 +113,6 @@ Council requires a harness that can delegate to models from three different prov
 bunx skills add humanlayer/skills --skill show-me --global --yes
 ```
 
-### [modem-dev/hunk](https://github.com/modem-dev/hunk)
-
-- `hunk-review` - walk through a changeset or review code using Hunk.
-
-```bash
-bunx skills@latest add modem-dev/hunk/skills/hunk-review
-```
-
-### [cmux](https://cmux.com/docs/skills)
-
-```bash
-bunx skills add manaflow-ai/cmux -g -y
-```
-
 ### [conventional-changelog/skills](https://github.com/conventional-changelog/skills)
 
 - `conventional-commit-message` - generate high-quality Conventional Commit messages.
